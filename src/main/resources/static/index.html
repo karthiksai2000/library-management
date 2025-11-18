@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Library App</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="container">
+    <h1>📚 Library App</h1>
+
+    <div class="search-group">
+        <div>
+            <input type="text" id="authorInput" placeholder="Search by Author">
+            <button onclick="searchByAuthor()">Search</button>
+        </div>
+        <div>
+            <input type="text" id="genreInput" placeholder="Search by Genre">
+            <button onclick="searchByGenre()">Search</button>
+        </div>
+        <div>
+            <button onclick="getAllBooks()">Show All Books</button>
+        </div>
+    </div>
+
+    <table id="booksTable">
+        <thead>
+        <tr>
+            <th>ID</th><th>Title</th><th>Author</th><th>Year</th><th>Genre</th>
+        </tr>
+        </thead>
+        <tbody></tbody>
+    </table>
+
+    <!-- Book details section -->
+    <div class="section-title">📖 Book Details</div>
+    <div id="bookDetails"></div>
+
+    <div class="section-title">📈 Analytics</div>
+    <button onclick="getAuthorFrequency()">Top 5 Authors</button>
+    <button onclick="getPublicationStats()">Publication Stats</button>
+    <div id="analyticsOutput"></div>
+
+    <div class="section-title">⚙️ Heavy Compute</div>
+    <input type="number" id="iterationsInput" placeholder="Iterations (default 10000)">
+    <button onclick="runHeavyCompute()">Run</button>
+    <pre id="computeOutput"></pre>
+</div>
+
+<script>
+    const baseUrl = 'http://localhost:8081/books';
+
+    function renderBooks(books) {
+        const tbody = document.querySelector('#booksTable tbody');
+        tbody.innerHTML = '';
+        books.forEach(book => {
+            const row = document.createElement('tr');
+            row.innerHTML = `
+                <td>${book.id}</td>
+                <td>${book.title}</td>
+                <td>${book.author}</td>
+                <td>${book.publicationYear}</td>
+                <td>${book.genre}</td>
+            `;
+            row.addEventListener('click', () => {
+                // Remove highlight from any other row
+                document.querySelectorAll('#booksTable tr').forEach(r => r.classList.remove('selected'));
+                row.classList.add('selected');
+                getBookDetails(book.id);
+            });
+            tbody.appendChild(row);
+        });
+    }
+
+    async function getAllBooks() {
+        const res = await fetch(baseUrl);
+        renderBooks(await res.json());
+    }
+
+    async function searchByAuthor() {
+        const author = document.getElementById('authorInput').value.trim();
+        if (!author) return alert('Enter author name');
+        const res = await fetch(`${baseUrl}/search?author=${encodeURIComponent(author)}`);
+        renderBooks(await res.json());
+    }
+
+    async function searchByGenre() {
+        const genre = document.getElementById('genreInput').value.trim();
+        if (!genre) return alert('Enter genre');
+        const res = await fetch(`${baseUrl}/genre/${encodeURIComponent(genre)}`);
+        renderBooks(await res.json());
+    }
+
+    async function getBookDetails(id) {
+        const res = await fetch(`${baseUrl}/${id}`);
+        const book = await res.json();
+
+        let html = `<table class="analytics-table">
+            <tr><th>ID</th><td>${book.id}</td></tr>
+            <tr><th>Title</th><td>${book.title}</td></tr>
+            <tr><th>Author</th><td>${book.author}</td></tr>
+            <tr><th>Publication Year</th><td>${book.publicationYear}</td></tr>
+            <tr><th>Genre</th><td>${book.genre}</td></tr>
+        </table>`;
+        document.getElementById('bookDetails').innerHTML = html;
+        document.getElementById('bookDetails').scrollIntoView({ behavior: 'smooth' });
+    }
+
+    async function getAuthorFrequency() {
+        const res = await fetch(`${baseUrl}/analytics/authorFrequency`);
+        const data = await res.json();
+        let html = '<table class="analytics-table"><tr><th>Author</th><th>Books Count</th></tr>';
+        data.forEach(item => {
+            html += `<tr><td>${item.author}</td><td>${item.count}</td></tr>`;
+        });
+        html += '</table>';
+        document.getElementById('analyticsOutput').innerHTML = html;
+    }
+
+
+    async function getPublicationStats() {
+        const res = await fetch(`${baseUrl}/stats/publication`);
+        const data = await res.json();
+        let html = '<table class="analytics-table">';
+        for (const [key, value] of Object.entries(data)) {
+            html += `<tr><th>${key.replace(/_/g, ' ')}</th><td>${value}</td></tr>`;
+        }
+        html += '</table>';
+        document.getElementById('analyticsOutput').innerHTML = html;
+    }
+
+    async function runHeavyCompute() {
+        const iterations = document.getElementById('iterationsInput').value || 10000;
+        const res = await fetch(`${baseUrl}/compute/heavy?iterations=${iterations}`);
+        const data = await res.json();
+
+        // Convert JSON to HTML table
+        let html = '<table class="analytics-table">';
+        for (const [key, value] of Object.entries(data)) {
+            html += `<tr><th>${key.replace(/_/g, ' ')}</th><td>${value}</td></tr>`;
+        }
+        html += '</table>';
+
+        document.getElementById('computeOutput').innerHTML = html;
+    }
+
+
+    window.onload = getAllBooks;
+</script>
+</body>
+</html>

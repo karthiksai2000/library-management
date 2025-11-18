@@ -1,0 +1,152 @@
+/* ---------------- General Styling ---------------- */
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: #f0f4f8;
+    color: #333;
+    margin: 0;
+    padding: 20px;
+}
+
+.container {
+    max-width: 1000px;
+    margin: auto;
+    background-color: #fff;
+    padding: 25px;
+    border-radius: 10px;
+    box-shadow: 0 6px 15px rgba(0,0,0,0.1);
+}
+
+/* Header */
+h1 {
+    text-align: center;
+    color: #2c3e50;
+    margin-bottom: 25px;
+}
+
+/* ---------------- Inputs & Buttons ---------------- */
+input, button {
+    padding: 10px 12px;
+    margin: 5px 0;
+    font-size: 14px;
+    border-radius: 6px;
+    border: 1px solid #ccc;
+}
+
+button {
+    background-color: #3498db;
+    color: #fff;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+button:hover {
+    background-color: #2980b9;
+}
+
+/* ---------------- Search Group ---------------- */
+.search-group {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 15px;
+    justify-content: space-between;
+    margin-bottom: 20px;
+}
+
+/* ---------------- Tables ---------------- */
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 15px;
+}
+
+th, td {
+    padding: 12px 10px;
+    border: 1px solid #ddd;
+    text-align: left;
+}
+
+th {
+    background-color: #3498db;
+    color: #fff;
+}
+
+tr:nth-child(even) {
+    background-color: #f2f6fa;
+}
+
+/* Highlight selected row */
+tr.selected {
+    background-color: #ffeaa7 !important;
+}
+
+/* ---------------- Section Titles ---------------- */
+.section-title {
+    margin-top: 30px;
+    font-size: 18px;
+    font-weight: bold;
+    color: #2c3e50;
+}
+
+/* ---------------- Analytics Table ---------------- */
+.analytics-table {
+    margin-top: 10px;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    overflow: hidden;
+}
+
+.analytics-table th {
+    background-color: #2ecc71;
+    color: white;
+}
+
+.analytics-table td, .analytics-table th {
+    padding: 8px 12px;
+}
+
+/* ---------------- Book Details ---------------- */
+#bookDetails {
+    margin-top: 15px;
+}
+
+#bookDetails table {
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    overflow: hidden;
+}
+
+#bookDetails th {
+    background-color: #e67e22;
+    color: white;
+    width: 200px;
+}
+
+#bookDetails td {
+    padding: 8px 12px;
+}
+
+/* ---------------- Heavy Compute Output ---------------- */
+#computeOutput {
+    background-color: #f7f9fa;
+    padding: 15px;
+    border-radius: 8px;
+    margin-top: 10px;
+    font-family: monospace;
+}
+#computeOutput table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+#computeOutput th, #computeOutput td {
+    border: 1px solid #ddd;
+    padding: 10px;
+    text-align: left;
+}
+
+#computeOutput th {
+    background-color: #e67e22;
+    color: white;
+}
+
+/* ---------------- Heavy Compute Section ---------------- */
